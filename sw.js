@@ -1,5 +1,5 @@
 /* Giữ sẵn trên máy để mở khi mất mạng. Có bản mới thì tải trọn rồi mới thay. */
-const KHO="camnang-009cbea5eff3",T=["./", "noi-dung.bin", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
+const KHO="camnang-2197b776ca18",T=["./", "noi-dung.bin", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(KHO).then(c=>c.addAll(T.map(t=>new Request(t,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("camnang-")&&x!==KHO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;
